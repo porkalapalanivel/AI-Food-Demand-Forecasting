@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Account | EcoDemand AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <!-- Left Green Showcase Panel -->
+        <section class="auth-showcase">
+            <div>
+                <div class="auth-brand">
+                    <div class="auth-brand-badge">ED</div>
+                    <div>
+                        <div class="auth-brand-title">EcoDemand AI</div>
+                        <div class="auth-brand-sub">Food Demand &amp; Waste Optimization</div>
+                    </div>
+                </div>
+
+                <h1 class="auth-headline">Turn daily food logs into zero-waste decisions.</h1>
+                <p class="auth-description">
+                    Register with your Gmail or college email as a Student or Staff member to
+                    track food records, view forecasts, and reduce waste.
+                </p>
+
+                <ul class="auth-features">
+                    <li><span class="feature-dot">&#10003;</span> Supports Gmail (@gmail.com) &amp; College (.edu / .ac.in) emails</li>
+                    <li><span class="feature-dot">&#10003;</span> Student &amp; Staff role selection</li>
+                    <li><span class="feature-dot">&#10003;</span> Salted PBKDF2-SHA256 encrypted passwords</li>
+                </ul>
+            </div>
+
+            <div class="auth-showcase-footer">
+                EcoDemand AI &bull; Sustainable Food Analytics
+            </div>
+        </section>
+
+        <!-- Right White Registration Form Panel -->
+        <section class="auth-panel">
+            <div class="auth-panel-header">
+                <h2>Create your account</h2>
+                <p>Register with your Gmail or college email below.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="alerts-stack">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" role="alert">
+                    <span>{{ message }}</span>
+                    <button type="button" class="alert-close" aria-label="Close">&times;</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.register') }}" id="registerForm" novalidate>
+                <div class="form-group">
+                    <label class="form-label" for="full_name">Full Name</label>
+                    <input
+                        type="text"
+                        id="full_name"
+                        name="full_name"
+                        class="form-control"
+                        value="{{ form_data.full_name or '' }}"
+                        placeholder="Aarav Patel"
+                        required
+                        minlength="2"
+                        autocomplete="name"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address (Gmail or College Email)</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ form_data.email or '' }}"
+                        placeholder="name@gmail.com or name@college.edu"
+                        required
+                        autocomplete="email"
+                    >
+                    <span class="form-hint">Accepts normal Gmail (@gmail.com) and college/institutional emails (.edu, .ac.in).</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="role">Select Role</label>
+                    <select id="role" name="role" class="form-control" required>
+                        <option value="student" {% if form_data.role == 'student' %}selected{% endif %}>Student</option>
+                        <option value="staff" {% if form_data.role == 'staff' %}selected{% endif %}>Staff</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Minimum 8 characters with letters &amp; numbers"
+                            required
+                            minlength="8"
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-password" data-target="password">Show</button>
+                    </div>
+                    <span class="form-hint">Must be at least 8 characters and include a letter and a number.</span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="confirm_password">Confirm Password</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="confirm_password"
+                            name="confirm_password"
+                            class="form-control"
+                            placeholder="Re-enter your password"
+                            required
+                            minlength="8"
+                            autocomplete="new-password"
+                        >
+                        <button type="button" class="toggle-password" data-target="confirm_password">Show</button>
+                    </div>
+                    <div id="passwordMatchStatus" class="validation-status"></div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-auth">Create Account</button>
+            </form>
+
+            <div class="auth-switch">
+                Already registered?
+                <a href="{{ url_for('auth.login') }}">Sign in here</a>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

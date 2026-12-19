@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | EcoDemand AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/auth.css') }}">
+</head>
+<body class="auth-body">
+    <div class="auth-container">
+        <!-- Left Green Showcase Panel -->
+        <section class="auth-showcase">
+            <div>
+                <div class="auth-brand">
+                    <div class="auth-brand-badge">ED</div>
+                    <div>
+                        <div class="auth-brand-title">EcoDemand AI</div>
+                        <div class="auth-brand-sub">Food Demand &amp; Waste Optimization</div>
+                    </div>
+                </div>
+
+                <h1 class="auth-headline">Forecast smarter. Cut food waste sustainably.</h1>
+                <p class="auth-description">
+                    Data-driven demand forecasting and campus/kitchen waste analytics powered by
+                    Scikit-learn, Pandas, and MySQL.
+                </p>
+
+                <ul class="auth-features">
+                    <li><span class="feature-dot">1</span> Real-time sales &amp; food waste KPI tracking</li>
+                    <li><span class="feature-dot">2</span> Random Forest demand &amp; optimal prep predictions</li>
+                    <li><span class="feature-dot">3</span> Actionable cost-saving recommendations</li>
+                    <li><span class="feature-dot">4</span> Exportable analyst reports for stakeholders</li>
+                </ul>
+            </div>
+
+            <div class="auth-showcase-footer">
+                AI-Based Food Demand Forecasting &amp; Waste Optimization Platform
+            </div>
+        </section>
+
+        <!-- Right White Login Form Panel -->
+        <section class="auth-panel">
+            <div class="auth-panel-header">
+                <h2>Welcome back</h2>
+                <p>Sign in with your Student, Staff, or Analyst account.</p>
+            </div>
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+            <div class="alerts-stack">
+                {% for category, message in messages %}
+                <div class="alert alert-{{ category }}" role="alert">
+                    <span>{{ message }}</span>
+                    <button type="button" class="alert-close" aria-label="Close">&times;</button>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+            {% endwith %}
+
+            <form method="POST" action="{{ url_for('auth.login') }}" id="loginForm" novalidate>
+                <input type="hidden" name="next" value="{{ next_url or '' }}">
+
+                <div class="form-group">
+                    <label class="form-label" for="email">Email Address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        class="form-control"
+                        value="{{ email or '' }}"
+                        placeholder="name@gmail.com or name@college.edu"
+                        required
+                        autocomplete="email"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="password">Password</label>
+                    <div class="password-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            class="form-control"
+                            placeholder="Enter your password"
+                            required
+                            autocomplete="current-password"
+                        >
+                        <button type="button" class="toggle-password" data-target="password">Show</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-auth">Sign In</button>
+            </form>
+
+            <div class="auth-switch">
+                Don't have an account?
+                <a href="{{ url_for('auth.register') }}">Create an account</a>
+                <div style="margin-top: 10px;">
+                    Administrator?
+                    <a href="{{ url_for('auth.admin_login') }}">Go to Admin Login</a>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

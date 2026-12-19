@@ -1,0 +1,29 @@
+﻿# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+
+# Virtual Environments
+venv/
+.venv/
+env/
+
+# ML Artifacts & Logs
+ml/models/*.joblib
+ml/models/*.pkl
+*.log
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

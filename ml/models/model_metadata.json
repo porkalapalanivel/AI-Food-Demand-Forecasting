@@ -1,0 +1,283 @@
+{
+  "best_model": "RandomForestRegressor",
+  "target_column": "quantity_sold",
+  "feature_columns": [
+    "food_name",
+    "category",
+    "meal_type",
+    "weather_condition",
+    "is_weekend",
+    "is_holiday",
+    "promotion_active",
+    "unit_cost",
+    "selling_price",
+    "profit_margin",
+    "month",
+    "day_of_month",
+    "day_of_week_num",
+    "day_sin",
+    "day_cos"
+  ],
+  "record_count": 36,
+  "train_split_count": 28,
+  "test_split_count": 8,
+  "metrics": {
+    "model_name": "RandomForestRegressor",
+    "test_mae": 13.586,
+    "test_rmse": 15.993,
+    "test_r2": 0.7516,
+    "test_mape_pct": 13.68,
+    "cv_folds": 5,
+    "cv_mae": 10.19,
+    "cv_rmse": 12.373,
+    "cv_r2": 0.8024
+  },
+  "model_comparison": [
+    {
+      "model_name": "RandomForestRegressor",
+      "test_mae": 13.586,
+      "test_rmse": 15.993,
+      "test_r2": 0.7516,
+      "test_mape_pct": 13.68,
+      "cv_folds": 5,
+      "cv_mae": 10.19,
+      "cv_rmse": 12.373,
+      "cv_r2": 0.8024
+    },
+    {
+      "model_name": "RidgeRegression",
+      "test_mae": 12.729,
+      "test_rmse": 14.886,
+      "test_r2": 0.7848,
+      "test_mape_pct": 12.97,
+      "cv_folds": 5,
+      "cv_mae": 9.906,
+      "cv_rmse": 12.376,
+      "cv_r2": 0.7353
+    },
+    {
+      "model_name": "GradientBoostingRegressor",
+      "test_mae": 11.789,
+      "test_rmse": 13.482,
+      "test_r2": 0.8235,
+      "test_mape_pct": 12.94,
+      "cv_folds": 5,
+      "cv_mae": 11.239,
+      "cv_rmse": 13.119,
+      "cv_r2": 0.7562
+    }
+  ],
+  "catalog": {
+    "items": {
+      "Blueberry Muffin": {
+        "category": "Bakery",
+        "meal_type": "Breakfast",
+        "unit_cost": 0.7,
+        "selling_price": 2.4,
+        "avg_prepared": 115.0,
+        "avg_sold": 94.5,
+        "std_sold": 3.5,
+        "avg_wasted": 20.5,
+        "avg_waste_rate": 0.1783,
+        "record_count": 2
+      },
+      "Dark Chocolate Mousse": {
+        "category": "Dessert",
+        "meal_type": "Dinner",
+        "unit_cost": 1.5,
+        "selling_price": 4.5,
+        "avg_prepared": 81.67,
+        "avg_sold": 73.67,
+        "std_sold": 15.76,
+        "avg_wasted": 8.0,
+        "avg_waste_rate": 0.098,
+        "record_count": 3
+      },
+      "Fresh Mango Smoothie": {
+        "category": "Beverages",
+        "meal_type": "Snack",
+        "unit_cost": 1.1,
+        "selling_price": 3.75,
+        "avg_prepared": 106.67,
+        "avg_sold": 101.0,
+        "std_sold": 7.26,
+        "avg_wasted": 5.67,
+        "avg_waste_rate": 0.0531,
+        "record_count": 3
+      },
+      "Fruit Custard Cup": {
+        "category": "Dessert",
+        "meal_type": "Snack",
+        "unit_cost": 1.05,
+        "selling_price": 3.2,
+        "avg_prepared": 72.5,
+        "avg_sold": 53.0,
+        "std_sold": 2.0,
+        "avg_wasted": 19.5,
+        "avg_waste_rate": 0.269,
+        "record_count": 2
+      },
+      "Garden Caesar Salad": {
+        "category": "Produce",
+        "meal_type": "Dinner",
+        "unit_cost": 1.6,
+        "selling_price": 5.25,
+        "avg_prepared": 95.0,
+        "avg_sold": 80.67,
+        "std_sold": 10.4,
+        "avg_wasted": 14.33,
+        "avg_waste_rate": 0.1509,
+        "record_count": 3
+      },
+      "Greek Yogurt Parfait": {
+        "category": "Dairy",
+        "meal_type": "Breakfast",
+        "unit_cost": 1.25,
+        "selling_price": 3.5,
+        "avg_prepared": 86.67,
+        "avg_sold": 73.0,
+        "std_sold": 10.68,
+        "avg_wasted": 13.67,
+        "avg_waste_rate": 0.1577,
+        "record_count": 3
+      },
+      "Grilled Chicken Bowl": {
+        "category": "Main Course",
+        "meal_type": "Dinner",
+        "unit_cost": 3.1,
+        "selling_price": 7.9,
+        "avg_prepared": 142.5,
+        "avg_sold": 130.25,
+        "std_sold": 23.77,
+        "avg_wasted": 12.25,
+        "avg_waste_rate": 0.086,
+        "record_count": 4
+      },
+      "Iced Matcha Latte": {
+        "category": "Beverages",
+        "meal_type": "Snack",
+        "unit_cost": 0.95,
+        "selling_price": 3.8,
+        "avg_prepared": 92.5,
+        "avg_sold": 76.0,
+        "std_sold": 18.0,
+        "avg_wasted": 16.5,
+        "avg_waste_rate": 0.1784,
+        "record_count": 2
+      },
+      "Oatmeal Berry Bowl": {
+        "category": "Produce",
+        "meal_type": "Breakfast",
+        "unit_cost": 1.15,
+        "selling_price": 3.6,
+        "avg_prepared": 82.5,
+        "avg_sold": 65.5,
+        "std_sold": 2.5,
+        "avg_wasted": 17.0,
+        "avg_waste_rate": 0.2061,
+        "record_count": 2
+      },
+      "Paneer Tikka Wrap": {
+        "category": "Main Course",
+        "meal_type": "Lunch",
+        "unit_cost": 2.2,
+        "selling_price": 5.95,
+        "avg_prepared": 130.0,
+        "avg_sold": 117.33,
+        "std_sold": 18.41,
+        "avg_wasted": 12.67,
+        "avg_waste_rate": 0.0974,
+        "record_count": 3
+      },
+      "Sourdough Loaf": {
+        "category": "Bakery",
+        "meal_type": "Breakfast",
+        "unit_cost": 1.4,
+        "selling_price": 4.2,
+        "avg_prepared": 80.0,
+        "avg_sold": 70.0,
+        "std_sold": 12.0,
+        "avg_wasted": 10.0,
+        "avg_waste_rate": 0.125,
+        "record_count": 2
+      },
+      "Vegetable Biryani": {
+        "category": "Main Course",
+        "meal_type": "Lunch",
+        "unit_cost": 2.4,
+        "selling_price": 6.5,
+        "avg_prepared": 145.0,
+        "avg_sold": 136.0,
+        "std_sold": 16.36,
+        "avg_wasted": 9.0,
+        "avg_waste_rate": 0.0621,
+        "record_count": 4
+      },
+      "Whole Wheat Croissant": {
+        "category": "Bakery",
+        "meal_type": "Breakfast",
+        "unit_cost": 0.85,
+        "selling_price": 2.5,
+        "avg_prepared": 118.33,
+        "avg_sold": 108.67,
+        "std_sold": 10.62,
+        "avg_wasted": 9.67,
+        "avg_waste_rate": 0.0817,
+        "record_count": 3
+      }
+    },
+    "categories": {
+      "Bakery": {
+        "unit_cost": 0.96,
+        "selling_price": 2.96,
+        "avg_sold": 93.57,
+        "avg_prepared": 106.43,
+        "avg_waste_rate": 0.1208
+      },
+      "Beverages": {
+        "unit_cost": 1.04,
+        "selling_price": 3.77,
+        "avg_sold": 91.0,
+        "avg_prepared": 101.0,
+        "avg_waste_rate": 0.099
+      },
+      "Dairy": {
+        "unit_cost": 1.25,
+        "selling_price": 3.5,
+        "avg_sold": 73.0,
+        "avg_prepared": 86.67,
+        "avg_waste_rate": 0.1577
+      },
+      "Dessert": {
+        "unit_cost": 1.32,
+        "selling_price": 3.98,
+        "avg_sold": 65.4,
+        "avg_prepared": 78.0,
+        "avg_waste_rate": 0.1615
+      },
+      "Main Course": {
+        "unit_cost": 2.6,
+        "selling_price": 6.86,
+        "avg_sold": 128.82,
+        "avg_prepared": 140.0,
+        "avg_waste_rate": 0.0799
+      },
+      "Produce": {
+        "unit_cost": 1.42,
+        "selling_price": 4.59,
+        "avg_sold": 74.6,
+        "avg_prepared": 90.0,
+        "avg_waste_rate": 0.1711
+      }
+    },
+    "global": {
+      "unit_cost": 1.61,
+      "selling_price": 4.68,
+      "avg_sold": 95.72,
+      "avg_prepared": 108.06,
+      "avg_waste_rate": 0.1141
+    }
+  },
+  "trained_at_utc": "2026-12-19T03:23:12.129162+00:00",
+  "model_path": "C:\\Users\\pc\\Downloads\\Food_Demand_Forecasting\\ml\\models\\demand_model.joblib"
+}

@@ -1,0 +1,37 @@
+id,record_date,food_name,category,meal_type,day_of_week,is_weekend,is_holiday,promotion_active,weather_condition,unit_cost,selling_price,quantity_prepared,quantity_sold,quantity_wasted,waste_reason,month,day_of_month,day_of_week_num,day_sin,day_cos,profit_margin,waste_rate
+1,2026-11-01,Vegetable Biryani,Main Course,Lunch,Sunday,1,0,1,Sunny,2.4,6.5,150,142,8,Overproduction,11,1,6,-0.7818314824680299,0.6234898018587334,4.1,0.05333333333333334
+2,2026-11-01,Whole Wheat Croissant,Bakery,Breakfast,Sunday,1,0,0,Sunny,0.85,2.5,110,96,14,End-of-day surplus,11,1,6,-0.7818314824680299,0.6234898018587334,1.65,0.12727272727272726
+3,2026-11-01,Fresh Mango Smoothie,Beverages,Snack,Sunday,1,0,1,Sunny,1.1,3.75,95,91,4,Spoilage,11,1,6,-0.7818314824680299,0.6234898018587334,2.65,0.042105263157894736
+4,2026-11-02,Grilled Chicken Bowl,Main Course,Lunch,Monday,0,0,0,Cloudy,3.1,7.9,130,108,22,Overproduction,11,2,0,0.0,1.0,4.800000000000001,0.16923076923076924
+5,2026-11-02,Greek Yogurt Parfait,Dairy,Breakfast,Monday,0,0,0,Cloudy,1.25,3.5,80,64,16,Short shelf life,11,2,0,0.0,1.0,2.25,0.2
+6,2026-11-02,Garden Caesar Salad,Produce,Dinner,Monday,0,0,0,Rainy,1.6,5.25,90,66,24,Low rainy-day footfall,11,2,0,0.0,1.0,3.65,0.26666666666666666
+7,2026-11-03,Paneer Tikka Wrap,Main Course,Lunch,Tuesday,0,0,1,Sunny,2.2,5.95,125,119,6,Overproduction,11,3,1,0.7818314824680298,0.6234898018587336,3.75,0.048
+8,2026-11-03,Sourdough Loaf,Bakery,Breakfast,Tuesday,0,0,0,Sunny,1.4,4.2,70,58,12,End-of-day surplus,11,3,1,0.7818314824680298,0.6234898018587336,2.8000000000000003,0.17142857142857143
+9,2026-11-03,Dark Chocolate Mousse,Dessert,Dinner,Tuesday,0,0,0,Sunny,1.5,4.5,65,52,13,Overproduction,11,3,1,0.7818314824680298,0.6234898018587336,3.0,0.2
+10,2026-11-04,Vegetable Biryani,Main Course,Lunch,Wednesday,0,0,0,Cloudy,2.4,6.5,130,115,15,Overproduction,11,4,2,0.9749279121818236,-0.22252093395631434,4.1,0.11538461538461539
+11,2026-11-04,Oatmeal Berry Bowl,Produce,Breakfast,Wednesday,0,0,0,Rainy,1.15,3.6,85,68,17,Weather drop,11,4,2,0.9749279121818236,-0.22252093395631434,2.45,0.2
+12,2026-11-04,Iced Matcha Latte,Beverages,Snack,Wednesday,0,0,1,Sunny,0.95,3.8,100,94,6,Preparation excess,11,4,2,0.9749279121818236,-0.22252093395631434,2.8499999999999996,0.06
+13,2026-11-05,Grilled Chicken Bowl,Main Course,Dinner,Thursday,0,0,1,Sunny,3.1,7.9,140,133,7,Overproduction,11,5,3,0.43388373911755823,-0.900968867902419,4.800000000000001,0.05
+14,2026-11-05,Blueberry Muffin,Bakery,Breakfast,Thursday,0,0,0,Cloudy,0.7,2.4,120,98,22,End-of-day surplus,11,5,3,0.43388373911755823,-0.900968867902419,1.7,0.18333333333333332
+15,2026-11-05,Fruit Custard Cup,Dessert,Snack,Thursday,0,0,0,Cloudy,1.05,3.2,75,55,20,Short shelf life,11,5,3,0.43388373911755823,-0.900968867902419,2.1500000000000004,0.26666666666666666
+16,2026-11-06,Paneer Tikka Wrap,Main Course,Dinner,Friday,0,0,1,Sunny,2.2,5.95,145,139,6,Overproduction,11,6,4,-0.433883739117558,-0.9009688679024191,3.75,0.041379310344827586
+17,2026-11-06,Garden Caesar Salad,Produce,Lunch,Friday,0,0,0,Sunny,1.6,5.25,100,87,13,Wilted greens,11,6,4,-0.433883739117558,-0.9009688679024191,3.65,0.13
+18,2026-11-06,Greek Yogurt Parfait,Dairy,Breakfast,Friday,0,0,1,Sunny,1.25,3.5,95,88,7,Short shelf life,11,6,4,-0.433883739117558,-0.9009688679024191,2.25,0.07368421052631578
+19,2026-11-07,Vegetable Biryani,Main Course,Lunch,Saturday,1,0,1,Sunny,2.4,6.5,165,159,6,Overproduction,11,7,5,-0.9749279121818236,-0.2225209339563146,4.1,0.03636363636363636
+20,2026-11-07,Whole Wheat Croissant,Bakery,Breakfast,Saturday,1,0,1,Sunny,0.85,2.5,130,122,8,End-of-day surplus,11,7,5,-0.9749279121818236,-0.2225209339563146,1.65,0.06153846153846154
+21,2026-11-07,Fresh Mango Smoothie,Beverages,Snack,Saturday,1,0,0,Sunny,1.1,3.75,115,108,7,Preparation excess,11,7,5,-0.9749279121818236,-0.2225209339563146,2.65,0.06086956521739131
+22,2026-11-08,Grilled Chicken Bowl,Main Course,Dinner,Sunday,1,1,1,Sunny,3.1,7.9,175,168,7,Overproduction,11,8,6,-0.7818314824680299,0.6234898018587334,4.800000000000001,0.04
+23,2026-11-08,Dark Chocolate Mousse,Dessert,Dinner,Sunday,1,1,1,Sunny,1.5,4.5,95,89,6,Overproduction,11,8,6,-0.7818314824680299,0.6234898018587334,3.0,0.06315789473684211
+24,2026-11-08,Sourdough Loaf,Bakery,Breakfast,Sunday,1,1,0,Cloudy,1.4,4.2,90,82,8,End-of-day surplus,11,8,6,-0.7818314824680299,0.6234898018587334,2.8000000000000003,0.08888888888888889
+25,2026-11-09,Paneer Tikka Wrap,Main Course,Lunch,Monday,0,0,0,Rainy,2.2,5.95,120,94,26,Low rainy-day footfall,11,9,0,0.0,1.0,3.75,0.21666666666666667
+26,2026-11-09,Oatmeal Berry Bowl,Produce,Breakfast,Monday,0,0,0,Rainy,1.15,3.6,80,63,17,Weather drop,11,9,0,0.0,1.0,2.45,0.2125
+27,2026-11-09,Iced Matcha Latte,Beverages,Snack,Monday,0,0,0,Rainy,0.95,3.8,85,58,27,Cold weather drop,11,9,0,0.0,1.0,2.8499999999999996,0.3176470588235294
+28,2026-11-10,Vegetable Biryani,Main Course,Lunch,Tuesday,0,0,1,Sunny,2.4,6.5,135,128,7,Overproduction,11,10,1,0.7818314824680298,0.6234898018587336,4.1,0.05185185185185185
+29,2026-11-10,Blueberry Muffin,Bakery,Breakfast,Tuesday,0,0,0,Sunny,0.7,2.4,110,91,19,End-of-day surplus,11,10,1,0.7818314824680298,0.6234898018587336,1.7,0.17272727272727273
+30,2026-11-10,Fruit Custard Cup,Dessert,Snack,Tuesday,0,0,0,Cloudy,1.05,3.2,70,51,19,Short shelf life,11,10,1,0.7818314824680298,0.6234898018587336,2.1500000000000004,0.2714285714285714
+31,2026-11-11,Grilled Chicken Bowl,Main Course,Lunch,Wednesday,0,0,0,Cloudy,3.1,7.9,125,112,13,Overproduction,11,11,2,0.9749279121818236,-0.22252093395631434,4.800000000000001,0.104
+32,2026-11-11,Garden Caesar Salad,Produce,Dinner,Wednesday,0,0,1,Sunny,1.6,5.25,95,89,6,Wilted greens,11,11,2,0.9749279121818236,-0.22252093395631434,3.65,0.06315789473684211
+33,2026-11-12,Greek Yogurt Parfait,Dairy,Breakfast,Thursday,0,0,0,Cloudy,1.25,3.5,85,67,18,Short shelf life,11,12,3,0.43388373911755823,-0.900968867902419,2.25,0.21176470588235294
+34,2026-11-12,Whole Wheat Croissant,Bakery,Breakfast,Thursday,0,0,1,Sunny,0.85,2.5,115,108,7,End-of-day surplus,11,12,3,0.43388373911755823,-0.900968867902419,1.65,0.06086956521739131
+35,2026-11-13,Fresh Mango Smoothie,Beverages,Snack,Friday,0,0,1,Sunny,1.1,3.75,110,104,6,Preparation excess,11,13,4,-0.433883739117558,-0.9009688679024191,2.65,0.05454545454545454
+36,2026-11-13,Dark Chocolate Mousse,Dessert,Dinner,Friday,0,0,1,Sunny,1.5,4.5,85,80,5,Overproduction,11,13,4,-0.433883739117558,-0.9009688679024191,3.0,0.058823529411764705

@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Users | EcoDemand AI Admin{% endblock %}
+{% block page_title %}Admin &bull; User Management{% endblock %}
+
+{% block content %}
+<!-- Summary KPI Cards -->
+<div class="grid-4" style="margin-bottom: 22px;">
+    <div class="card card-green-accent">
+        <div class="kpi-label">Total Users</div>
+        <div class="kpi-value">{{ stats.total }}</div>
+    </div>
+    <div class="card card-green-accent">
+        <div class="kpi-label">Active Accounts</div>
+        <div class="kpi-value">{{ stats.active }}</div>
+    </div>
+    <div class="card card-green-accent">
+        <div class="kpi-label">Students</div>
+        <div class="kpi-value">{{ stats.student }}</div>
+    </div>
+    <div class="card card-green-accent">
+        <div class="kpi-label">Staff &amp; Analysts</div>
+        <div class="kpi-value">{{ stats.staff + stats.analyst }}</div>
+    </div>
+</div>
+
+<!-- Add New User Card -->
+<div class="card" style="margin-bottom: 22px;">
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">Create New User Account</h3>
+            <p class="card-subtitle">Provision a Student, Staff, Analyst, or Admin account directly.</p>
+        </div>
+    </div>
+
+    <form method="POST" action="{{ url_for('admin.create_user') }}">
+        <div class="grid-4">
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="create_full_name">Full Name</label>
+                <input type="text" id="create_full_name" name="full_name" class="form-control" placeholder="Full name" required minlength="2">
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="create_email">Email (Gmail / College)</label>
+                <input type="email" id="create_email" name="email" class="form-control" placeholder="user@gmail.com" required>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="create_role">Role</label>
+                <select id="create_role" name="role" class="form-control" required>
+                    <option value="student">Student</option>
+                    <option value="staff">Staff</option>
+                    <option value="analyst">Analyst</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div class="form-group" style="margin-bottom: 0;">
+                <label class="form-label" for="create_password">Temporary Password</label>
+                <input type="password" id="create_password" name="password" class="form-control" placeholder="8+ chars (letters + digits)" required minlength="8">
+            </div>
+        </div>
+        <div style="margin-top: 14px;">
+            <button type="submit" class="btn btn-primary btn-sm">Add User</button>
+        </div>
+    </form>
+</div>
+
+<!-- User Directory & Role/Status Controls -->
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h3 class="card-title">Registered Users Directory</h3>
+            <p class="card-subtitle">Filter, update roles, toggle active access, or remove accounts.</p>
+        </div>
+        <span class="badge badge-green">{{ users | length }} shown</span>
+    </div>
+
+    <form method="GET" action="{{ url_for('admin.manage_users') }}" class="filter-bar">
+        <div class="form-group" style="flex: 1; min-width: 210px;">
+            <label class="form-label" for="search">Search Name or Email</label>
+            <input type="text" id="search" name="search" class="form-control" value="{{ search }}" placeholder="Search users...">
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="role_filter">Role</label>
+            <select id="role_filter" name="role" class="form-control">
+                <option value="">All Roles</option>
+                <option value="student" {% if role_filter == 'student' %}selected{% endif %}>Student</option>
+                <option value="staff" {% if role_filter == 'staff' %}selected{% endif %}>Staff</option>
+                <option value="analyst" {% if role_filter == 'analyst' %}selected{% endif %}>Analyst</option>
+                <option value="admin" {% if role_filter == 'admin' %}selected{% endif %}>Admin</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label" for="status_filter">Status</label>
+            <select id="status_filter" name="status" class="form-control">
+                <option value="">All Status</option>
+                <option value="active" {% if status_filter == 'active' %}selected{% endif %}>Active</option>
+                <option value="inactive" {% if status_filter == 'inactive' %}selected{% endif %}>Inactive</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">Apply Filters</button>
+        <a href="{{ url_for('admin.manage_users') }}" class="btn btn-outline btn-sm">Reset</a>
+    </form>
+
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Domain</th>
+                    <th>Role</th>
+                    <th>Status</th>
+                    <th>Joined</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>#{{ user.id }}</td>
+                    <td><strong>{{ user.full_name }}</strong></td>
+                    <td>{{ user.email }}</td>
+                    <td>
+                        {% if user.email_type == 'Gmail' %}
+                            <span class="badge badge-blue">Gmail</span>
+                        {% elif user.email_type == 'College' %}
+                            <span class="badge badge-green">College</span>
+                        {% else %}
+                            <span class="badge badge-muted">Standard</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.role == 'admin' %}
+                            <span class="badge badge-dark-green">Admin</span>
+                        {% elif user.role == 'staff' %}
+                            <span class="badge badge-amber">Staff</span>
+                        {% elif user.role == 'student' %}
+                            <span class="badge badge-green">Student</span>
+                        {% else %}
+                            <span class="badge badge-blue">{{ user.role | capitalize }}</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        {% if user.is_active == 1 %}
+                            <span class="badge badge-green">Active</span>
+                        {% else %}
+                            <span class="badge badge-red">Inactive</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ user.created_at.strftime('%Y-%m-%d') if user.created_at else '-' }}</td>
+                    <td>
+                        {% if current_user and user.id == current_user.id %}
+                            <span class="badge badge-muted">Current Admin</span>
+                        {% else %}
+                            <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                                <form method="POST" action="{{ url_for('admin.update_user_role', user_id=user.id) }}" class="inline-form">
+                                    <select name="role" class="select-xs" aria-label="Change role for {{ user.full_name }}">
+                                        <option value="student" {% if user.role == 'student' %}selected{% endif %}>Student</option>
+                                        <option value="staff" {% if user.role == 'staff' %}selected{% endif %}>Staff</option>
+                                        <option value="analyst" {% if user.role == 'analyst' %}selected{% endif %}>Analyst</option>
+                                        <option value="admin" {% if user.role == 'admin' %}selected{% endif %}>Admin</option>
+                                    </select>
+                                    <button type="submit" class="btn btn-outline btn-xs">Save Role</button>
+                                </form>
+
+                                <form method="POST" action="{{ url_for('admin.toggle_user_status', user_id=user.id) }}" class="inline-form">
+                                    <button type="submit" class="btn btn-outline btn-xs">
+                                        {{ 'Deactivate' if user.is_active == 1 else 'Activate' }}
+                                    </button>
+                                </form>
+
+                                <form method="POST" action="{{ url_for('admin.delete_user', user_id=user.id) }}" class="inline-form"
+                                      onsubmit="return confirm('Delete user {{ user.full_name }}?');">
+                                    <button type="submit" class="btn btn-danger-outline btn-xs">Delete</button>
+                                </form>
+                            </div>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8" style="text-align: center; padding: 24px; color: var(--text-muted);">
+                        No matching users found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
